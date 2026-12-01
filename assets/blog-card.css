@@ -1,0 +1,213 @@
+/* Infovarious Blog Card */
+
+/* ---- [glink] ---- */
+.blog-card-link-wrapper{display:block;text-decoration:none;color:inherit;margin-bottom:1.5em}
+.blog-card{display:flex;flex-direction:row;border:10px solid #e0e0e0;border-radius:8px;overflow:visible;margin:1em 0;font-family:sans-serif;text-decoration:none;background:#fafafa;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:box-shadow .3s ease;padding:12px;max-width:100%;word-wrap:break-word;position:relative}
+.blog-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.blog-card-thumbnail{flex-shrink:0;width:90px;height:90px;overflow:hidden;background:#f9f9f9;display:flex;align-items:center;justify-content:center;margin-right:10px;box-shadow:1px 1px 1px 1px #ccc}
+.blog-card-thumbnail img{width:100%;height:100%;object-fit:cover;display:block}
+.blog-card-content{flex:1;padding:.75em;display:flex;flex-direction:column;justify-content:space-between}
+.blog-card-title{font-size:1em;font-weight:700;margin-bottom:.5em;color:#00a0ea}
+.blog-card-excerpt{font-size:.9em;color:#666;margin-bottom:.5em;line-height:1.5}
+.blog-card-link .favicon{margin-right:4px}
+.blog-card-link .favicon img{vertical-align:middle}
+.blog-card-meta{font-size:.8em;color:#888}
+.blog-card-sitename{color:#999;font-size:.75em}
+.blog-card-badge{display:inline-flex;align-items:center;position:absolute;top:-10px;left:-10px;background-color:#ee827c;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px;border-radius:3px;z-index:10;pointer-events:none}
+
+/* ---- [sc_Linkcard] ---- */
+.blogcard{position:relative;line-height:1;background-color:#fff;border:10px solid #eee;word-wrap:break-word;padding:20px;box-shadow:0 0 10px 6px rgba(0,0,0,.19)}
+.blogcard a{text-decoration:none;opacity:1;transition:all .2s ease}
+.blogcard a:hover{opacity:.6}
+.blogcard-badge{position:absolute;top:-10px;left:-10px;display:inline-flex;align-items:center;background-color:#0568cd;color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px;border-radius:3px;z-index:10;pointer-events:none}
+.blogcard_thumbnail{float:left;padding:20px}
+.blogcard_thumbnail img{width:250px;height:250px;object-fit:cover}
+.blogcard_title{font-size:1em;font-weight:700;line-height:1.4;padding:17px 20px 10px}
+.blogcard_excerpt{font-size:.85em;line-height:1.6;padding:0 17px 15px 20px}
+.blogcard_link{font-size:.65em;padding:0 17px 15px 20px;text-align:left;margin-top:10px}
+.blogcard_link .favicon{margin-bottom:-4px;margin-right:4px}
+.blogcard_link .favicon img{vertical-align:middle}
+.blogcard_meta{font-size:.7em;padding:0 17px 10px 20px;color:#888}
+
+/* ---- "Read more" button (both cards) ---- */
+.readmore_right{text-align:right}
+.readmore_right span.readmore_btn{display:inline-block;color:#000;border:solid 1px #000;font-size:12px;background-color:#fff;border-radius:2px;padding:5px 10px;text-decoration:none;transition:.5s;cursor:pointer}
+.readmore_right span.readmore_btn:hover{color:#fff;background-color:#00f}
+
+/* ---- Small screens ---- */
+@media screen and (max-width:768px){
+.blogcard{margin:20px;padding:15px}
+.blogcard_thumbnail img{width:100px;height:150px}
+.blogcard_title{font-size:.9em;padding-bottom:15px}
+.blogcard_excerpt{display:none}
+}
+@media screen and (max-width:600px){
+.blog-card{flex-direction:column}
+.blog-card-thumbnail{width:100%;height:auto;margin-right:0}
+.blog-card-thumbnail img{width:100%;height:auto;object-fit:cover}
+}
+
+/* ---- [nlink] ---- */
+a.tmt-blog-card {
+  display: block;
+  position: relative;
+  border: 1px solid #e1e1e1;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 0 0 20px 0; /* 上下左右の非対称を解消し、カード間の下マージンのみに統一 */
+  width: 95%;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: rgb(0 0 0 / 40%) 1px 2px 10px, rgb(0 0 0 / 10%) 0 0 10px inset;
+  transition: 0.3s ease-in-out;
+}
+a.tmt-blog-card:hover {
+  box-shadow: none;
+  opacity: .8;
+}
+
+/* 右下「続きを読む」バッジ（PHP側で<span>として出力。アクセシビリティ・SEO向上のため擬似要素から変更） */
+.tmt-blog-card-readmore {
+  position: absolute;
+  bottom: 20px;
+  right: 35px;
+  display: block;
+  padding: 5px 20px;
+  border: solid 1px #939393;
+  font-size: 14px;
+  color: #fff;
+  background: #4169e1;
+}
+
+.tmt-blog-card-box {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  position: relative;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  padding: 10px;
+  margin-top: 20px; /* 左上の「あわせて読みたい」ラベルがはみ出す分の余白 */
+}
+
+/* 左上「あわせて読みたい」バッジ（SVGアイコン・FontAwesome不要） */
+.tmt-blog-card-badge {
+  display: inline-flex;
+  align-items: center;
+  position: absolute;
+  top: -12px;
+  left: 10px;
+  background-color: #5072fa;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 50px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tmt-blog-card-thumbnail {
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: 0%;
+  width: 120px;
+  height: 200px;
+  overflow: hidden;
+  border-right: 1px solid #eee;
+  box-shadow: 1px 10px 10px 1px #ccc;
+}
+.tmt-blog-card-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 20%;
+}
+
+.tmt-blog-card-content {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
+  padding: 0.8em;
+}
+
+.tmt-blog-card-title {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #00a0ea;
+  line-height: 1.4;
+  padding-bottom: 5px;
+  margin-bottom: 0.3em;
+}
+
+.tmt-blog-card-excerpt {
+  font-size: 0.9em;
+  color: #444;
+  line-height: 1.5;
+  border-bottom: dashed 1px #a4a4a4;
+  padding-bottom: 15px;
+  margin-bottom: 0.5em;
+}
+
+.tmt-blog-card-site {
+  color: #b2b2b2;
+  font-size: 11px;
+  padding-left: 5px;
+}
+.tmt-blog-card-site img {
+  width: 20px;
+  margin-right: 5px;
+  vertical-align: bottom;
+}
+
+.tmt-blog-card-meta {
+  font-size: 0.8em;
+  color: #888;
+}
+.tmt-blog-card-meta span {
+  margin-right: 0.5em;
+}
+
+.ivbc-clear {
+  clear: both;
+}
+
+/* レスポンシブ：タブレット以下 */
+@media (max-width: 980px) {
+  .tmt-blog-card-excerpt {
+    border: none;
+  }
+}
+
+/* レスポンシブ：スマホ */
+@media (max-width: 640px) {
+  a.tmt-blog-card {
+    padding: 10px 10px 20px 10px;
+  }
+  .tmt-blog-card-readmore {
+    font-size: 12px;
+    padding: 2px 13px;
+    right: 10px;
+  }
+  .tmt-blog-card-title {
+    font-size: 14px;
+  }
+  .tmt-blog-card-excerpt {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .tmt-blog-card-box {
+    flex-direction: column;
+  }
+  .tmt-blog-card-thumbnail {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+  }
+}
